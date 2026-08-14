@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smarttasks
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smarttasks
+  template:
+    metadata:
+      labels:
+        app: smarttasks
+    spec:
+      containers:
+      - name: smarttasks
+        image: <your-acr-name>.azurecr.io/smarttasks:latest
+        ports:
+        - containerPort: 5000
